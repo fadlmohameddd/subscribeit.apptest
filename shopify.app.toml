@@ -2,7 +2,7 @@
 
 client_id = "c0e98774edaa4399eec8dc0add16fab3"
 name = "subscribeit"
-application_url = "https://skill-deploy-51gagdlcog-hg8yvoerk-codex-agent-deploys.vercel.app/"
+application_url = "https://subscribeit-apptest.vercel.app/"
 embedded = true
 
 [build]
