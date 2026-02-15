@@ -1,0 +1,36 @@
+{% liquid
+  assign block_id = block.id | replace: '-', ''
+%}
+
+<div id="subscribeit-{{ block_id }}"
+  data-shop="{{ shop.permanent_domain }}"
+  data-customer-id="{% if customer %}{{ customer.id }}{% endif %}"
+  data-default-variant-id="{{ product.selected_or_first_available_variant.id }}"
+>
+  <label for="subscribeit-interval-{{ block_id }}">Delivery interval</label>
+  <select id="subscribeit-interval-{{ block_id }}" data-subscribeit-interval>
+    <option value="7">Every 7 days</option>
+    <option value="14">Every 14 days</option>
+    <option value="30" selected>Every 30 days</option>
+    <option value="45">Every 45 days</option>
+    <option value="60">Every 60 days</option>
+  </select>
+
+  {% if customer %}
+    <button type="button" data-subscribeit-button>Subscribe</button>
+    <p data-subscribeit-message></p>
+  {% else %}
+    <p>Please log in to subscribe.</p>
+  {% endif %}
+</div>
+
+<script src="{{ 'subscribeit-product-block.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "SubscribeIt",
+  "target": "section",
+  "templates": ["product"],
+  "settings": []
+}
+{% endschema %}
